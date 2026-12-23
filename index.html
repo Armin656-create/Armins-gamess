@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARMIN PLAYS</title>
+<style>
+:root{--ink:#24133f;--purple:#713ee6;--pink:#ff5b9b;--yellow:#ffd65a;--mint:#5be0b2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff1b8,#ffd5e8 48%,#c9e8ff);min-height:100vh}
+header{padding:28px 18px;text-align:center;background:linear-gradient(120deg,#713ee6,#ed5ba6);color:white;border-radius:0 0 28px 28px}
+h1{font-size:clamp(2rem,7vw,4rem);margin:0;letter-spacing:2px;text-shadow:3px 3px #44218d}header p{margin:8px 0 0}
+main{max-width:980px;margin:22px auto;padding:0 14px 40px}.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+button,.tab{border:0;border-radius:14px;padding:11px 15px;font-weight:800;cursor:pointer;background:white;color:var(--ink);box-shadow:0 4px 0 #d5c7ed}
+button:hover,.tab:hover{transform:translateY(-1px)}button:active{transform:translateY(2px);box-shadow:0 2px 0 #d5c7ed}
+.tab.active{background:var(--yellow)}.panel{display:none;background:#ffffffdf;border:3px solid white;border-radius:24px;padding:20px;box-shadow:0 12px 30px #67449a22}.panel.active{display:block}
+h2{margin-top:0}.muted{color:#665b78}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:18px auto}
+.cell{aspect-ratio:1;font-size:2rem;background:#efe6ff;border-radius:16px;box-shadow:none}.status{text-align:center;font-weight:800;min-height:28px}
+input{padding:12px;border:2px solid #d9c9f7;border-radius:12px;font:inherit;width:min(220px,100%);margin:8px}
+.center{text-align:center}.big{font-size:2rem}.arena{position:relative;max-width:520px;margin:12px auto;background:#c9f3d9;border:4px solid white;border-radius:18px;overflow:hidden}
+#field{display:block;width:100%;height:auto;touch-action:none}.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px}
+footer{text-align:center;color:#665b78;padding:15px;font-size:.9rem}
+@media(max-width:500px){.panel{padding:15px}.tab{padding:9px 11px;font-size:.9rem}}
+</style>
+</head>
+<body>
+<header><h1>🎮 ARMIN PLAYS</h1><p>Deine bunte Spielewelt – such dir ein Spiel aus!</p></header>
+<main>
+<div class="tabs">
+<button class="tab active" data-tab="ttt">❌ Tic Tac Toe</button>
+<button class="tab" data-tab="snake">🐍 Snake</button>
+<button class="tab" data-tab="guess">🔢 Zahlenraten</button>
+<button class="tab" data-tab="reaction">⚡ Reaktion</button>
+<button class="tab" data-tab="island">🏝️ Island Run</button>
+</div>
+<section class="panel active" id="ttt"><h2>❌⭕ Tic Tac Toe</h2><p class="muted center">Spielt abwechselnd auf einem Gerät.</p><div class="status" id="tttStatus">X ist dran!</div><div class="grid" id="tttGrid"></div><div class="center"><button onclick="resetTTT()">Neues Spiel</button></div></section>
+<section class="panel" id="snake"><h2>🐍 Snake</h2><p class="muted">Sammle die Sterne. Benutze die Pfeiltasten oder die Knöpfe.</p><div class="center"><b>Punkte: <span id="snakeScore">0</span></b></div><div class="arena"><canvas id="snakeCanvas" width="480" height="360"></canvas></div><div class="controls"><button onclick="setDir(0,-1)">⬆️</button><button onclick="setDir(-1,0)">⬅️</button><button onclick="setDir(0,1)">⬇️</button><button onclick="setDir(1,0)">➡️</button><button onclick="startSnake()">Start / Neustart</button></div><div class="status" id="snakeStatus">Drücke Start!</div></section>
+<section class="panel" id="guess"><h2>🔢 Zahlenraten</h2><p>Ich denke an eine Zahl zwischen 1 und 100. Errätst du sie?</p><div class="center"><input id="guessInput" type="number" min="1" max="100" placeholder="Dein Tipp"><button onclick="guessNumber()">Raten</button><div class="status" id="guessStatus">Viel Glück!</div><button onclick="newGuess()">Neue Zahl</button></div></section>
+<section class="panel" id="reaction"><h2>⚡ Reaktionstest</h2><p>Klicke auf Start. Warte, bis das Feld grün wird, und tippe so schnell du kannst!</p><div class="center"><button onclick="reactionStart()">Start</button><button id="reactionBox" style="display:block;width:100%;min-height:150px;margin:15px 0;background:#ffd8e7;font-size:1.3rem" onclick="reactionClick()">Warte auf Start</button><div class="status" id="reactionStatus">Bereit?</div></div></section>
+<section class="panel" id="island"><h2>🏝️ Island Run</h2><p class="muted">Ein kleines Insel-Abenteuer im Battle-Royale-Stil: Sammle Sterne und bleib in der sicheren Zone. Keine Waffen – nur Ausweichen und Geschick!</p><div class="center"><b>Sterne: <span id="islandScore">0</span></b></div><div class="arena"><canvas id="field" width="520" height="360"></canvas></div><div class="controls"><button onclick="movePlayer(0,-1)">⬆️</button><button onclick="movePlayer(-1,0)">⬅️</button><button onclick="movePlayer(0,1)">⬇️</button><button onclick="movePlayer(1,0)">➡️</button><button onclick="startIsland()">Neu starten</button></div><div class="status" id="islandStatus">Sammle die Sterne auf der Insel!</div></section>
+</main><footer>ARMIN PLAYS • Viel Spaß beim Spielen ✨</footer>
+<script>
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');}));
+let cells=Array(9).fill(''),player='X',done=false;
+function drawTTT(){let g=document.getElementById('tttGrid');g.innerHTML='';cells.forEach((v,i)=>{let b=document.createElement('button');b.className='cell';b.textContent=v;b.onclick=()=>playTTT(i);g.appendChild(b)});}
+function playTTT(i){if(cells[i]||done)return;cells[i]=player;let lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];let win=lines.some(l=>l.every(n=>cells[n]===player));if(win){document.getElementById('tttStatus').textContent=player+' gewinnt! 🎉';done=true}else if(cells.every(Boolean)){document.getElementById('tttStatus').textContent='Unentschieden! 🤝';done=true}else{player=player==='X'?'O':'X';document.getElementById('tttStatus').textContent=player+' ist dran!'}drawTTT();}
+function resetTTT(){cells=Array(9).fill('');player='X';done=false;document.getElementById('tttStatus').textContent='X ist dran!';drawTTT()}drawTTT();
+let secret=Math.floor(Math.random()*100)+1,tries=0,guessed=false;
+function guessNumber(){let n=Number(document.getElementById('guessInput').value),s=document.getElementById('guessStatus');if(!n||n<1||n>100||guessed){s.textContent='Gib eine Zahl von 1 bis 100 ein.';return}tries++;if(n===secret){s.textContent=`Richtig! 🎉 Du brauchtest ${tries} Versuche.`;guessed=true}else s.textContent=n<secret?'Zu niedrig! Versuch es höher.':'Zu hoch! Versuch es niedriger.'}
+function newGuess(){secret=Math.floor(Math.random()*100)+1;tries=0;guessed=false;document.getElementById('guessInput').value='';document.getElementById('guessStatus').textContent='Neue Zahl gewählt!'}
+let rTimer=null,rReady=false,rStart=0;
+function reactionStart(){clearTimeout(rTimer);rReady=false;let b=document.getElementById('reactionBox');b.style.background='#ffd8e7';b.textContent='Warte auf GRÜN ...';document.getElementById('reactionStatus').textContent='';rTimer=setTimeout(()=>{rReady=true;rStart=performance.now();b.style.background='#65e6a8';b.textContent='JETZT KLICKEN!'},1200+Math.random()*2800)}
+function reactionClick(){let b=document.getElementById('reactionBox'),s=document.getElementById('reactionStatus');if(!rReady){clearTimeout(rTimer);b.textContent='Zu früh! Nochmal versuchen.';s.textContent='Warte auf das grüne Feld.';return}let ms=Math.round(performance.now()-rStart);rReady=false;b.textContent='Nochmal spielen?';b.style.background='#ffd8e7';s.textContent=`Deine Zeit: ${ms} ms ⚡`}
+const sc=document.getElementById('snakeCanvas'),sx=sc.getContext('2d');let snake=[{x:6,y:5}],food={x:10,y:5},dir={x:1,y:0},snakeTimer=null,ss=0;
+function snakeDraw(){sx.fillStyle='#c9f3d9';sx.fillRect(0,0,480,360);sx.fillStyle='#ffb52e';sx.font='24px sans-serif';sx.fillText('⭐',food.x*24+2,food.y*24+21);snake.forEach((p,i)=>{sx.fillStyle=i?'#46b77d':'#713ee6';sx.fillRect(p.x*24+2,p.y*24+2,20,20)});}
+function setDir(x,y){if(x!==-dir.x||y!==-dir.y)dir={x,y}}
+function startSnake(){clearInterval(snakeTimer);snake=[{x:6,y:5}];dir={x:1,y:0};ss=0;document.getElementById('snakeScore').textContent=ss;document.getElementById('snakeStatus').textContent='Los geht’s!';food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*15)};snakeTimer=setInterval(()=>{let h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.x>=20||h.y<0||h.y>=15||snake.some(p=>p.x===h.x&&p.y===h.y)){clearInterval(snakeTimer);document.getElementById('snakeStatus').textContent='Game Over! Starte neu.';return}snake.unshift(h);if(h.x===food.x&&h.y===food.y){ss++;document.getElementById('snakeScore').textContent=ss;food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*15)}}else snake.pop();snakeDraw()},135);snakeDraw()}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowUp')setDir(0,-1);if(e.key==='ArrowDown')setDir(0,1);if(e.key==='ArrowLeft')setDir(-1,0);if(e.key==='ArrowRight')setDir(1,0)});
+const fc=document.getElementById('field'),fx=fc.getContext('2d');let px=260,py=180,starX=100,starY=100,is=0,storm=0;
+function islandDraw(){fx.fillStyle='#8cdb9d';fx.fillRect(0,0,520,360);fx.fillStyle='#68bde9';fx.fillRect(0,0,520,360);fx.fillStyle='#9de58c';fx.beginPath();fx.ellipse(260,180,235,155,0,0,Math.PI*2);fx.fill();fx.strokeStyle='#6b54d8';fx.lineWidth=5;fx.beginPath();fx.arc(260,180,Math.max(28,165-storm),0,Math.PI*2);fx.stroke();fx.fillStyle='#ffcf48';fx.font='25px sans-serif';fx.fillText('⭐',starX-12,starY+9);fx.fillStyle='#713ee6';fx.beginPath();fx.arc(px,py,12,0,Math.PI*2);fx.fill();fx.fillStyle='white';fx.font='14px sans-serif';fx.fillText('A',px-5,py+5)}
+function startIsland(){px=260;py=180;is=0;storm=0;starX=90;starY=90;document.getElementById('islandScore').textContent=is;document.getElementById('islandStatus').textContent='Los geht’s!';islandDraw()}
+function movePlayer(dx,dy){px=Math.max(22,Math.min(498,px+dx*18));py=Math.max(22,Math.min(338,py+dy*18));if(Math.hypot(px-starX,py-starY)<25){is++;document.getElementById('islandScore').textContent=is;starX=45+Math.random()*430;starY=45+Math.random()*270;storm=Math.min(125,storm+9)}if(Math.hypot(px-260,py-180)>Math.max(28,165-storm)){document.getElementById('islandStatus').textContent='Außerhalb der sicheren Zone! Bleib näher an der Mitte.'}else document.getElementById('islandStatus').textContent='Du bist sicher – weiter Sterne sammeln!';islandDraw()}
+document.addEventListener('keydown',e=>{if(document.getElementById('island').classList.contains('active')){if(e.key==='w'||e.key==='ArrowUp')movePlayer(0,-1);if(e.key==='s'||e.key==='ArrowDown')movePlayer(0,1);if(e.key==='a'||e.key==='ArrowLeft')movePlayer(-1,0);if(e.key==='d'||e.key==='ArrowRight')movePlayer(1,0)}});
+startIsland();snakeDraw();
+</script></body></html>
